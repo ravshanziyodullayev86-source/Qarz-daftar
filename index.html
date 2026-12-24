@@ -266,6 +266,7 @@
         }
         input[type="checkbox"] { width: auto; }
         input:focus, select:focus, textarea:focus { outline: 2px solid var(--primary); border-color: transparent; }
+        .form-group:has(#salesCheckoutRate), .form-group:has(#payRate), .form-group:has(#nakRate), .form-group:has(#setExchangeRate), .form-group:has(#stockInRate), .form-group:has(#supPayRate), .form-group:has(#expRate) { display: none !important; }
 
         .items-editor { min-width: 700px; }
         .items-editor th, .items-editor td { padding: 5px; }
@@ -351,7 +352,7 @@
         <span>Savdo, Ombor, Postavshik, Kassa va Qarz ERP PRO</span>
     </div>
     <div class="header-actions">
-        <div class="info-pill" id="headerCurrencyInfo">Asosiy: USD ($) | Kurs: 12,800 so'm</div>
+        <div class="info-pill" id="headerCurrencyInfo">Asosiy hisob: USD ($)</div>
         <div class="info-pill" id="currentUserBadge" style="cursor:pointer;" onclick="openLoginModal(false)" title="Foydalanuvchini almashtirish">👤 Do'kon egasi</div>
         <button class="btn-outline" id="alertsButton" onclick="showAlerts()" title="Kam qoldiq va muddati o‘tgan qarzlar">🔔 Ogohlantirish</button>
         <span id="syncStatus" class="status-badge" onclick="manualSyncNow()" title="Sinxronizatsiyani tekshirish">💾 Lokal xotira</span>
@@ -462,7 +463,7 @@
         <div class="modal-body">
             <div class="form-group"><label>Mahsulot nomi *</label><input id="salesManualName" type="text" placeholder="Mahsulot nomini kiriting"></div>
             <div class="form-group"><label>Shtrix-kod (ixtiyoriy)</label><input id="salesManualBarcode" type="text" inputmode="numeric" placeholder="Barcode raqami"></div>
-            <div class="form-grid"><div class="form-group"><label>Narxi *</label><input id="salesManualPrice" type="number" min="0" step="any" placeholder="0"></div><div class="form-group"><label>Valyuta</label><select id="salesManualCurrency"><option value="UZS">UZS (so‘m)</option><option value="USD">USD ($)</option></select></div></div>
+            <div class="form-grid"><div class="form-group"><label>Narxi *</label><input id="salesManualPrice" type="number" min="0" step="any" placeholder="0"></div><div class="form-group"><label>Valyuta</label><select id="salesManualCurrency"><option value="USD">USD ($)</option></select></div></div>
             <div class="form-grid"><div class="form-group"><label>Miqdori *</label><input id="salesManualQty" type="number" min="0.01" step="any" value="1"></div><div class="form-group"><label>O‘lchov birligi</label><select id="salesManualUnit"><option value="dona">dona</option><option value="metr">metr</option><option value="kg">kg</option><option value="pachka">pachka</option><option value="karobka">karobka</option><option value="litr">litr</option><option value="komplekt">komplekt</option></select></div></div>
         </div>
         <div class="modal-footer"><button class="btn-outline" onclick="closeModal('salesManualModal')">Bekor qilish</button><button class="btn-primary" onclick="addManualSalesItem()">🛒 Savatga qo‘shish</button></div>
@@ -486,7 +487,7 @@
         <div class="modal-body">
             <div class="form-group"><label>Mahsulot nomi *</label><input id="salesCartEditName" type="text"></div>
             <div class="form-group"><label>Narxi *</label><input id="salesCartEditPrice" type="number" min="0" step="any"></div>
-            <div class="form-group"><label>Valyuta</label><select id="salesCartEditCurrency"><option value="USD">USD ($)</option><option value="UZS">UZS (so‘m)</option></select></div>
+            <div class="form-group"><label>Valyuta</label><select id="salesCartEditCurrency"><option value="USD">USD ($)</option></select></div>
             <div class="form-group"><label>Miqdori *</label><input id="salesCartEditQty" type="number" min="0.01" step="any"></div>
             <div class="form-group"><label>O‘lchov birligi</label><select id="salesCartEditUnit"><option value="dona">dona</option><option value="metr">metr</option><option value="kg">kg</option><option value="pachka">pachka</option><option value="karobka">karobka</option><option value="litr">litr</option><option value="komplekt">komplekt</option></select></div>
             <div class="form-group"><label>Mahsulot bo‘yicha chegirma (jami)</label><input id="salesCartEditDiscount" type="number" min="0" step="any" value="0"></div>
@@ -513,8 +514,8 @@
         <div class="modal-body">
             <div class="form-group"><label>Sana</label><input id="salesCheckoutDate" type="date" onchange="updateSalesCheckoutPreview()"></div>
             <div class="form-group"><label>USD kursi (so‘m)</label><input id="salesCheckoutRate" type="number" min="1" step="any" oninput="updateSalesCheckoutPreview()"></div>
-            <div class="form-group"><label>To‘lov usuli</label><select id="salesCheckoutMethod"><option value="Naqd so'm">Naqd so‘m</option><option value="Naqd $">Naqd $</option><option value="Karta (Click/Uzum/TBC)">Karta (Click/Uzum/TBC)</option><option value="Bank / Perechisleniye">Bank / Perechisleniye</option></select></div>
-            <div class="form-group"><label>To‘langan summa</label><div style="display:flex;gap:7px"><input id="salesCheckoutPaid" type="number" min="0" step="any" oninput="updateSalesCheckoutPreview()"><select id="salesCheckoutCurrency" style="max-width:120px" onchange="updateSalesCheckoutPreview()"><option value="USD">USD ($)</option><option value="UZS">UZS</option></select></div></div>
+            <div class="form-group"><label>To‘lov usuli</label><select id="salesCheckoutMethod"><option value="Naqd $">Naqd $</option><option value="Karta (Click/Uzum/TBC)">Karta (Click/Uzum/TBC)</option><option value="Bank / Perechisleniye">Bank / Perechisleniye</option></select></div>
+            <div class="form-group"><label>To‘langan summa</label><div style="display:flex;gap:7px"><input id="salesCheckoutPaid" type="number" min="0" step="any" oninput="updateSalesCheckoutPreview()"><select id="salesCheckoutCurrency" style="max-width:120px" onchange="updateSalesCheckoutPreview()"><option value="USD">USD ($)</option></select></div></div>
             <div id="salesCheckoutPreview" class="backup-box" style="font-size:13px"></div>
             <div class="form-group"><label>Qarz uchun to‘lov muddati (ixtiyoriy)</label><input id="salesCheckoutDueDate" type="date"></div>
             <p style="font-size:12px;color:var(--muted);margin-bottom:0">To‘langan summa 0 bo‘lsa, savdo mijoz qarziga yoziladi. Qolgan qismi mijoz hisobida qoladi.</p>
@@ -556,6 +557,7 @@
                 <label>Shaxsiy PIN-kod</label>
                 <input type="password" id="loginPinInput" placeholder="PIN-kodni kiriting" maxlength="16" onkeydown="if(event.key==='Enter') executeLogin()">
             </div>
+            <p id="loginDefaultPinHint" style="display:none;font-size:12px;color:var(--warning);margin:0">Standart Admin PIN: <strong>2006</strong>. Kirgach, Sozlamalar → PIN bo‘limidan almashtiring.</p>
         </div>
         <div class="modal-footer">
             <button class="btn-primary" style="width:100%; justify-content:center;" onclick="executeLogin()">🔓 Kirish</button>
@@ -655,7 +657,7 @@
                     <label>Qaysi kassadan to'landi?</label>
                     <select id="supPayMethod">
                         <option value="Naqd $">Naqd ($)</option>
-                        <option value="Naqd so'm">Naqd so'm</option>
+                        
                         <option value="Karta (Click/Uzum/TBC)">Karta (Click/Uzum/TBC)</option>
                         <option value="Bank / Perechisleniye">Bank / Perechisleniye</option>
                     </select>
@@ -670,7 +672,7 @@
                     <label>Valyuta</label>
                     <select id="supPayCurrency">
                         <option value="USD">USD ($)</option>
-                        <option value="UZS">So'm (UZS)</option>
+                        
                     </select>
                 </div>
             </div>
@@ -740,7 +742,7 @@
                             <th style="width: 80px;">Soni</th>
                             <th style="width: 90px;">Birlik</th>
                             <th style="width: 120px;">Narxi</th>
-                            <th style="width: 82px;">Valyuta</th>
+                            <th style="width: 82px;">USD</th>
                             <th style="width: 140px;" class="num">Jami (<span id="nakColCurrencyLabel">USD</span>)</th>
                             <th style="width: 34px;"></th>
                         </tr>
@@ -783,7 +785,7 @@
                     <label>To'lov usuli</label>
                     <select id="payMethod">
                         <option value="Naqd $">Naqd ($)</option>
-                        <option value="Naqd so'm">Naqd so'm</option>
+                        
                         <option value="Karta (Click/Uzum/TBC)">Karta (Click/Uzum/TBC)</option>
                         <option value="Bank / Perechisleniye">Bank / Perechisleniye</option>
                     </select>
@@ -798,7 +800,7 @@
                     <label>Valyuta</label>
                     <select id="payCurrency" onchange="updatePayPreview()">
                         <option value="USD">USD ($)</option>
-                        <option value="UZS">So'm (UZS)</option>
+                        
                     </select>
                 </div>
             </div>
@@ -860,7 +862,7 @@
                     <label>Tannarx valyutasi</label>
                     <select id="prodCostCurr">
                         <option value="USD">USD ($)</option>
-                        <option value="UZS">So'm (UZS)</option>
+                        
                     </select>
                 </div>
             </div>
@@ -873,7 +875,7 @@
                     <label>Sotish valyutasi</label>
                     <select id="prodSellCurr">
                         <option value="USD">USD ($)</option>
-                        <option value="UZS">So'm (UZS)</option>
+                        
                     </select>
                 </div>
             </div>
@@ -935,7 +937,7 @@
                     <label>Kelish narxi valyutasi</label>
                     <select id="stockInCostCurr">
                         <option value="USD">USD ($)</option>
-                        <option value="UZS">So'm (UZS)</option>
+                        
                     </select>
                 </div>
             </div>
@@ -996,7 +998,7 @@
 
 <div id="cashShiftModal" class="modal-backdrop" style="z-index:120">
     <div class="modal modal-sm"><div class="modal-header"><h3>💵 Kassa smenasi</h3><button class="btn-outline btn-sm" onclick="closeModal('cashShiftModal')">✕</button></div>
-        <div class="modal-body"><div id="cashShiftInfo" class="backup-box"></div><div id="cashShiftOpenFields"><p>Boshidagi kassadagi naqd qoldiqni kiriting.</p><div class="form-grid"><div class="form-group"><label>USD</label><input id="shiftOpenUsd" type="number" min="0" step="any" value="0"></div><div class="form-group"><label>UZS</label><input id="shiftOpenUzs" type="number" min="0" step="any" value="0"></div></div></div><div id="cashShiftCloseFields" style="display:none"><p>Yopish vaqtida kassada sanalgan naqd pulni kiriting.</p><div class="form-grid"><div class="form-group"><label>Sanalgan USD</label><input id="shiftCloseUsd" type="number" min="0" step="any" value="0"></div><div class="form-group"><label>Sanalgan UZS</label><input id="shiftCloseUzs" type="number" min="0" step="any" value="0"></div></div></div></div>
+        <div class="modal-body"><div id="cashShiftInfo" class="backup-box"></div><div id="cashShiftOpenFields"><p>Boshidagi kassadagi naqd dollar qoldig‘ini kiriting.</p><div class="form-group"><label>USD ($)</label><input id="shiftOpenUsd" type="number" min="0" step="any" value="0"></div></div><div id="cashShiftCloseFields" style="display:none"><p>Yopish vaqtida kassada sanalgan dollar miqdorini kiriting.</p><div class="form-group"><label>Sanalgan USD ($)</label><input id="shiftCloseUsd" type="number" min="0" step="any" value="0"></div></div></div>
         <div class="modal-footer"><button class="btn-outline" onclick="closeModal('cashShiftModal')">Yopish</button><button class="btn-primary" id="cashShiftAction" onclick="saveCashShift()">Smenani ochish</button></div>
     </div>
 </div>
@@ -1035,7 +1037,7 @@
                 <div class="form-group">
                     <label>Valyuta</label>
                     <select id="expCurrency">
-                        <option value="UZS">So'm (UZS)</option>
+                        
                         <option value="USD">USD ($)</option>
                     </select>
                 </div>
@@ -1044,7 +1046,7 @@
                 <div class="form-group">
                     <label>Qaysi kassadan to'landi?</label>
                     <select id="expMethod">
-                        <option value="Naqd so'm">Naqd so'm</option>
+                        
                         <option value="Naqd $">Naqd ($)</option>
                         <option value="Karta (Click/Uzum/TBC)">Karta (Click/Uzum/TBC)</option>
                         <option value="Bank / Perechisleniye">Bank / Perechisleniye</option>
@@ -1064,6 +1066,25 @@
             <button class="btn-outline" onclick="closeModal('expenseModal')">Bekor qilish</button>
             <button class="btn-danger" onclick="saveExpense()">💾 Xarajatni Saqlash</button>
         </div>
+    </div>
+</div>
+
+<div id="statementRangeModal" class="modal-backdrop">
+    <div class="modal modal-sm">
+        <div class="modal-header"><h3>📊 Akt-sverka davri</h3><button class="btn-outline btn-sm" onclick="closeModal('statementRangeModal')">✕</button></div>
+        <div class="modal-body">
+            <p style="margin-top:0;color:var(--muted);font-size:13px">Hisobotga kiritiladigan sanalarni tanlang. Davr boshidagi qarz ham qoldiqda hisobga olinadi.</p>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
+                <button class="btn-outline btn-sm" onclick="setStatementPreset('week')">Bir hafta</button>
+                <button class="btn-outline btn-sm" onclick="setStatementPreset('month')">Bir oy</button>
+                <button class="btn-outline btn-sm" onclick="setStatementPreset('all')">Hammasi</button>
+            </div>
+            <div class="form-grid">
+                <div class="form-group"><label>Boshlanish sanasi</label><input id="statementStartDate" type="date"></div>
+                <div class="form-group"><label>Tugash sanasi</label><input id="statementEndDate" type="date"></div>
+            </div>
+        </div>
+        <div class="modal-footer"><button class="btn-outline" onclick="closeModal('statementRangeModal')">Bekor qilish</button><button class="btn-primary" onclick="printSelectedStatementRange()">📄 Akt-sverka chiqarish</button></div>
     </div>
 </div>
 
@@ -1087,11 +1108,8 @@
 
             <div id="tabCurrency" class="tab-pane active">
                 <div class="form-group">
-                    <label>Ilovaning asosiy hisob-kitob valyutasi</label>
-                    <select id="setBaseCurrency">
-                        <option value="USD">USD ($) — Barcha hisob-kitoblar dollarda</option>
-                        <option value="UZS">So'm (UZS) — Barcha hisob-kitoblar so'mda</option>
-                    </select>
+                    <label>Hisob-kitob valyutasi</label>
+                    <div class="backup-box" style="margin:0"><strong>USD ($)</strong> — qarz, savdo va to‘lovlar dollar hisobida yuritiladi.</div>
                 </div>
                 <div class="form-group">
                     <label>Joriy 1 USD ($) kursi (so'mda)</label>
@@ -1129,8 +1147,8 @@
                 <div class="backup-box">
                     <h4>🔐 Kirish Ekrani va Sotuvchilar</h4>
                     <label class="check-row">
-                        <input type="checkbox" id="setRequireLogin" onchange="toggleRequireLogin()">
-                        <span>Ilova ochilganda foydalanuvchi va PIN-kod so'ralsin</span>
+                        <input type="checkbox" id="setRequireLogin" checked disabled>
+                        <span>Ilova ochilganda foydalanuvchi va PIN-kod so‘raladi</span>
                     </label>
                     <p style="margin-bottom:0;">Sotuvchi mijoz va sotuv bilan ishlaydi. Omborchi ombor, kirim, ko‘chirish va inventarizatsiya bilan ishlaydi. Admin barcha bo‘limlarga ruxsat beradi.</p>
                 </div>
@@ -1155,7 +1173,7 @@
                     <p>Do'konda sotuv, to'lov yoki o'chirish bo'lganda telefoningizga avtomatik xabar keladi. (@BotFather dan token va @userinfobot dan ID oling)</p>
                     <div class="form-group">
                         <label>Telegram Bot Token</label>
-                        <input type="text" id="setTgToken" placeholder="123456789:ABCdefGHI...">
+                        <input type="password" id="setTgToken" autocomplete="new-password" placeholder="Bot token (yashirin)">
                     </div>
                     <div class="form-group">
                         <label>Sizning Telegram Chat ID (yoki Guruh ID)</label>
@@ -1176,7 +1194,7 @@
             <div id="tabBackup" class="tab-pane">
                 <div class="backup-box">
                     <h4>📥 To'liq Zaxira Nusxa (JSON)</h4>
-                    <p>Barcha mijozlar, postavshiklar, nakladnoylar, ombor, xarajatlar, tarix va sozlamalarni yuklab oling.</p>
+                    <p>Barcha mijozlar, postavshiklar, nakladnoylar, ombor, xarajatlar, tarix va sozlamalarni yuklab oling. Xavfsizlik uchun Telegram bot tokeni zaxiraga qo‘shilmaydi.</p>
                     <button class="btn-primary" onclick="exportBackupJson()">⬇️ JSON Zaxira Yuklab Olish</button>
                 </div>
                 <div class="backup-box">
@@ -1231,6 +1249,8 @@
             .replace(/"/g, '&quot;')
             .replace(/'/g, '&#39;');
     }
+
+    function safeInlineArg(value) { return escapeHtml(JSON.stringify(String(value))); }
 
     function round2(n) { return Math.round((Number(n) + Number.EPSILON) * 100) / 100; }
     function round0(n) { return Math.round(Number(n) + Number.EPSILON); }
@@ -1345,7 +1365,7 @@
             baseCurrency: 'USD',
             exchangeRate: 12800,
             securityPinHash: DEFAULT_PIN_HASH,
-            requireLogin: false,
+            requireLogin: true,
             sellers: [],
             tgBotToken: '',
             tgChatId: '',
@@ -1365,7 +1385,7 @@
     var viewCurrencyOverride = null;
     var currentView = 'viewClients';
     var ownerUnlocked = false;
-    var currentSession = { role: 'admin', name: "Do'kon egasi", id: 'admin', loggedIn: true };
+    var currentSession = { role: 'seller', name: 'Kirilmagan', id: '', loggedIn: false };
     var dashRange = { from: todayStr(), to: todayStr(), preset: 'today' };
     var salesCart = [];
     var salesBuyerName = '';
@@ -1463,13 +1483,9 @@
         loadPendingOps();
         updateHeaderInfo();
         updateProductSuggestions();
-        if (dbData.settings.requireLogin) {
-            currentSession = { role: 'seller', name: 'Kirilmagan', id: '', loggedIn: false };
-            updateRoleUI();
-            openLoginModal(true);
-        } else {
-            updateRoleUI();
-        }
+        currentSession = { role: 'seller', name: 'Kirilmagan', id: '', loggedIn: false };
+        updateRoleUI();
+        openLoginModal(true);
         renderAllViews();
         initFirebase();
     };
@@ -1479,7 +1495,7 @@
     window.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') {
             closeSectionMenu();
-            var modals = ['pinModal', 'loginModal', 'clientModal', 'supplierModal', 'supplierPayModal', 'nakladnoyModal', 'paymentModal', 'productModal', 'stockInModal', 'warehouseTransferModal', 'salesReturnModal', 'stockLossModal', 'cashShiftModal', 'priceHistoryModal', 'salesManualModal', 'salesStockModal', 'salesCartEditModal', 'salesDiscountModal', 'salesCheckoutModal', 'salesReceiptModal', 'expenseModal', 'settingsModal'];
+            var modals = ['pinModal', 'loginModal', 'clientModal', 'supplierModal', 'supplierPayModal', 'nakladnoyModal', 'paymentModal', 'productModal', 'stockInModal', 'warehouseTransferModal', 'salesReturnModal', 'stockLossModal', 'cashShiftModal', 'priceHistoryModal', 'salesManualModal', 'salesStockModal', 'salesCartEditModal', 'salesDiscountModal', 'salesCheckoutModal', 'salesReceiptModal', 'expenseModal', 'statementRangeModal', 'settingsModal'];
             for (var i = modals.length - 1; i >= 0; i--) {
                 var el = document.getElementById(modals[i]);
                 if (el && el.classList.contains('open')) {
@@ -1545,6 +1561,7 @@
         });
         document.getElementById('loginPinInput').value = '';
         document.getElementById('loginCloseBtn').style.display = mandatory ? 'none' : 'inline-flex';
+        document.getElementById('loginDefaultPinHint').style.display = (dbData.settings.securityPinHash || DEFAULT_PIN_HASH) === DEFAULT_PIN_HASH ? '' : 'none';
         openModal('loginModal');
         setTimeout(function () { document.getElementById('loginPinInput').focus(); }, 60);
     }
@@ -1805,11 +1822,12 @@
 
     function normalizeData(parsed) {
         var s = (parsed && parsed.settings) ? parsed.settings : {};
+        var wasUzsBase = s.baseCurrency === 'UZS';
         var settings = {
-            baseCurrency: s.baseCurrency === 'UZS' ? 'UZS' : 'USD',
+            baseCurrency: 'USD',
             exchangeRate: Number(s.exchangeRate) > 0 ? Number(s.exchangeRate) : 12800,
             securityPinHash: s.securityPinHash || '',
-            requireLogin: Boolean(s.requireLogin),
+            requireLogin: true,
             sellers: Array.isArray(s.sellers) ? s.sellers : [],
             tgBotToken: s.tgBotToken || '',
             tgChatId: s.tgChatId || '',
@@ -1822,11 +1840,37 @@
         }
         if (!settings.securityPinHash) settings.securityPinHash = DEFAULT_PIN_HASH;
 
+        var records = (parsed && Array.isArray(parsed.records)) ? parsed.records : [];
+        records.forEach(function (r) {
+            var rate = Number(r.rate) || settings.exchangeRate;
+            if (r.amount !== undefined && (r.currency || 'UZS') !== 'USD') { r.amount = convertAmount(r.amount, r.currency || 'UZS', 'USD', rate); r.currency = 'USD'; }
+            if (r.method === "Naqd so'm") r.method = 'Naqd $';
+            (r.items || []).forEach(function (item) {
+                if ((item.currency || 'UZS') !== 'USD') { item.price = convertAmount(item.price, item.currency || 'UZS', 'USD', rate); item.discountAmount = convertAmount(item.discountAmount || 0, item.currency || 'UZS', 'USD', rate); item.currency = 'USD'; }
+                if (item.costCurrency === 'UZS') { item.costPrice = convertAmount(item.costPrice || 0, 'UZS', 'USD', rate); item.costCurrency = 'USD'; }
+            });
+            if (r.type === 'cash_shift') {
+                r.openingUSD = round2((Number(r.openingUSD) || 0) + convertAmount(r.openingUZS || 0, 'UZS', 'USD', rate)); r.openingUZS = 0;
+                r.expectedUSD = round2((Number(r.expectedUSD) || 0) + convertAmount(r.expectedUZS || 0, 'UZS', 'USD', rate)); r.expectedUZS = 0;
+                r.countedUSD = round2((Number(r.countedUSD) || 0) + convertAmount(r.countedUZS || 0, 'UZS', 'USD', rate)); r.countedUZS = 0;
+            }
+        });
+        var products = (parsed && Array.isArray(parsed.products)) ? parsed.products.map(normalizeProduct) : [];
+        products.forEach(function (p) {
+            var rate = settings.exchangeRate;
+            if (p.sellCurrency === 'UZS') { p.sellPrice = convertAmount(p.sellPrice || 0, 'UZS', 'USD', rate); p.sellCurrency = 'USD'; }
+            if (p.costCurrency === 'UZS') { p.costPrice = convertAmount(p.costPrice || 0, 'UZS', 'USD', rate); p.costCurrency = 'USD'; }
+            (p.priceHistory || []).forEach(function (h) {
+                [['sellBefore','sellCurrencyBefore'],['sellAfter','sellCurrencyAfter'],['costBefore','costCurrencyBefore'],['costAfter','costCurrencyAfter']].forEach(function (pair) { if (h[pair[1]] === 'UZS') { h[pair[0]] = convertAmount(h[pair[0]] || 0, 'UZS', 'USD', rate); h[pair[1]] = 'USD'; } });
+            });
+        });
+        var clients = (parsed && Array.isArray(parsed.clients)) ? parsed.clients : [];
+        if (wasUzsBase) clients.forEach(function (c) { if (Number(c.limit) > 0) c.limit = convertAmount(c.limit, 'UZS', 'USD', settings.exchangeRate); });
         return {
             settings: settings,
-            clients: (parsed && Array.isArray(parsed.clients)) ? parsed.clients : [],
-            records: (parsed && Array.isArray(parsed.records)) ? parsed.records : [],
-            products: (parsed && Array.isArray(parsed.products)) ? parsed.products.map(normalizeProduct) : [],
+            clients: clients,
+            records: records,
+            products: products,
             suppliers: (parsed && Array.isArray(parsed.suppliers)) ? parsed.suppliers : [],
             audit_logs: (parsed && Array.isArray(parsed.audit_logs)) ? parsed.audit_logs : []
         };
@@ -2056,7 +2100,9 @@
                 if (col === 'audit_logs') {
                     merged.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
                 }
-                dbData[col] = col === 'products' ? merged.map(normalizeProduct) : merged;
+                if (col === 'records') dbData.records = normalizeData({ settings: dbData.settings, records: merged }).records;
+                else if (col === 'products') dbData.products = normalizeData({ settings: dbData.settings, products: merged }).products;
+                else dbData[col] = merged;
                 saveLocalOnly();
                 updateProductSuggestions();
                 renderAllViews();
@@ -2076,8 +2122,7 @@
     function updateHeaderInfo() {
         var baseCurrency = dbData.settings.baseCurrency;
         var exchangeRate = dbData.settings.exchangeRate;
-        document.getElementById('headerCurrencyInfo').textContent =
-            'Asosiy: ' + (baseCurrency === 'USD' ? 'USD ($)' : "So'm (UZS)") + ' | Kurs: ' + Number(exchangeRate).toLocaleString('uz-UZ') + " so'm";
+        document.getElementById('headerCurrencyInfo').textContent = 'Asosiy hisob: USD ($)';
         refreshAlertBadge();
         runDailyTelegramReminders();
     }
@@ -2118,7 +2163,7 @@
 
     function tryOpenSettings() {
         requestPinAction("Ilova sozlamalariga kirish", function () {
-            document.getElementById('setBaseCurrency').value = dbData.settings.baseCurrency;
+            
             document.getElementById('setExchangeRate').value = dbData.settings.exchangeRate;
             document.getElementById('setRequireLogin').checked = Boolean(dbData.settings.requireLogin);
             document.getElementById('setTgToken').value = dbData.settings.tgBotToken || '';
@@ -2156,8 +2201,8 @@
     }
 
     function toggleRequireLogin() {
-        dbData.settings.requireLogin = document.getElementById('setRequireLogin').checked;
-        commitChanges([{ collection: 'settings', id: 'settings', op: 'set', data: dbData.settings }]);
+        dbData.settings.requireLogin = true;
+        document.getElementById('setRequireLogin').checked = true;
     }
 
     function addSeller() {
@@ -2192,7 +2237,7 @@
         }
         el.innerHTML = '<table><thead><tr><th>Xodim</th><th>Rol</th><th class="num">Amal</th></tr></thead><tbody>' +
             list.map(function (s) {
-                return '<tr><td>' + (s.role === 'warehouse' ? '📦' : '👤') + ' <strong>' + escapeHtml(s.name) + '</strong></td><td>' + (s.role === 'warehouse' ? 'Omborchi' : 'Sotuvchi') + '</td><td class="num"><button class="btn-danger btn-sm" onclick="removeSeller(\'' + escapeHtml(s.id) + '\')">🗑️</button></td></tr>';
+                return '<tr><td>' + (s.role === 'warehouse' ? '📦' : '👤') + ' <strong>' + escapeHtml(s.name) + '</strong></td><td>' + (s.role === 'warehouse' ? 'Omborchi' : 'Sotuvchi') + '</td><td class="num"><button class="btn-danger btn-sm" onclick="removeSeller('+ safeInlineArg(s.id) + ')">🗑️</button></td></tr>';
             }).join('') +
             '</tbody></table>';
     }
@@ -2420,7 +2465,7 @@
                 '<td class="num">' + (ownerUnlocked && isAdmin() ? formatMoney(p.costPrice || 0, p.costCurrency || 'USD') : '🔒 Yashirin') + '</td>' +
                 '<td class="num"><strong>' + formatMoney(p.sellPrice || 0, p.sellCurrency || 'USD') + '</strong></td>' +
                 '<td class="num" style="white-space:nowrap;">' +
-                (isAdmin() ? '<button class="btn-outline btn-sm" onclick="openProductPriceHistory(\'' + escapeHtml(p.id) + '\')" title="Narxlar tarixi">📈</button> <button class="btn-outline btn-sm" onclick="tryEditProduct(\'' + escapeHtml(p.id) + '\')">✏️</button> <button class="btn-danger btn-sm" onclick="confirmDeleteProduct(\'' + escapeHtml(p.id) + '\')">🗑️</button>' : '—') +
+                (isAdmin() ? '<button class="btn-outline btn-sm" onclick="openProductPriceHistory('+ safeInlineArg(p.id) + ')" title="Narxlar tarixi">📈</button> <button class="btn-outline btn-sm" onclick="tryEditProduct('+ safeInlineArg(p.id) + ')">✏️</button> <button class="btn-danger btn-sm" onclick="confirmDeleteProduct('+ safeInlineArg(p.id) + ')">🗑️</button>' : '—') +
                 '</td></tr>';
         }).join('');
 
@@ -2441,7 +2486,7 @@
                     '<td class="num">+' + s.qty + ' ' + escapeHtml(s.unit || 'dona') + '</td>' +
                     '<td class="num">' + (ownerUnlocked && isAdmin() ? formatMoney((s.qty || 0) * (s.costPrice || 0), s.costCurrency || 'USD') : '🔒') + '</td>' +
                     '<td>' + escapeHtml(s.note || '-') + '</td>' +
-                    '<td class="num">' + (isAdmin() ? '<button class="btn-danger btn-sm" onclick="confirmDeleteRecord(\'' + escapeHtml(s.id) + '\')">🗑️</button>' : '') + '</td>' +
+                    '<td class="num">' + (isAdmin() ? '<button class="btn-danger btn-sm" onclick="confirmDeleteRecord('+ safeInlineArg(s.id) + ')">🗑️</button>' : '') + '</td>' +
                     '</tr>';
             }).join('');
 
@@ -2453,7 +2498,7 @@
         }
 
         var transferRows = dbData.records.filter(function (r) { return r.type === 'warehouse_transfer' && (!selectedWarehouseId || r.fromWarehouseId === selectedWarehouseId || r.toWarehouseId === selectedWarehouseId); }).sort(function(a,b){ return String(b.date).localeCompare(String(a.date)) || (b.createdAt || 0) - (a.createdAt || 0); }).slice(0, 15).map(function(r){
-            return '<tr><td>' + escapeHtml(r.date || '') + '</td><td><strong>' + escapeHtml(r.productName || '') + '</strong></td><td>' + escapeHtml(warehouseLabel(r.fromWarehouseId)) + ' → ' + escapeHtml(warehouseLabel(r.toWarehouseId)) + '</td><td class="num">' + escapeHtml(r.qty) + ' ' + escapeHtml(r.unit || 'dona') + '</td><td>' + escapeHtml(r.note || '-') + '</td><td>' + (isAdmin() ? '<button class="btn-danger btn-sm" onclick="confirmDeleteRecord(\'' + escapeHtml(r.id) + '\')">🗑️</button>' : '') + '</td></tr>';
+            return '<tr><td>' + escapeHtml(r.date || '') + '</td><td><strong>' + escapeHtml(r.productName || '') + '</strong></td><td>' + escapeHtml(warehouseLabel(r.fromWarehouseId)) + ' → ' + escapeHtml(warehouseLabel(r.toWarehouseId)) + '</td><td class="num">' + escapeHtml(r.qty) + ' ' + escapeHtml(r.unit || 'dona') + '</td><td>' + escapeHtml(r.note || '-') + '</td><td>' + (isAdmin() ? '<button class="btn-danger btn-sm" onclick="confirmDeleteRecord('+ safeInlineArg(r.id) + ')">🗑️</button>' : '') + '</td></tr>';
         }).join('');
         var transferHtml = transferRows ? '<div class="card"><h3 style="margin:0 0 10px;font-size:15px">🔁 Omborlararo ko\'chirishlar</h3><div class="table-wrap"><table><thead><tr><th>Sana</th><th>Mahsulot</th><th>Yo\'nalish</th><th class="num">Miqdor</th><th>Izoh</th><th></th></tr></thead><tbody>' + transferRows + '</tbody></table></div></div>' : '';
 
@@ -2586,14 +2631,14 @@
             var total = getRecordAmountInCurrency(r, base);
             var paid = dbData.records.filter(function (p) { return p.type === 'payment' && p.saleId === r.id; }).reduce(function (sum,p) { return sum + convertAmount(p.amount, p.currency, base, Number(p.rate) || rate); }, 0);
             var status = paid + 0.005 >= total ? '✅ To‘landi' : (paid > 0 ? '🟡 Qisman' : '🔴 Qarz');
-            return '<tr><td>' + escapeHtml(r.date) + '</td><td><strong>' + escapeHtml(c ? c.name : '') + '</strong></td><td>' + escapeHtml((r.items || []).length) + ' xil</td><td class="num">' + formatMoney(total, base) + '</td><td class="num">' + formatMoney(paid, base) + '</td><td>' + status + '</td><td class="num" style="white-space:nowrap">' + (isAdmin() ? '<button class="btn-outline btn-sm" onclick="editConfirmedSales(\'' + escapeHtml(r.id) + '\')" title="Tahrirlash">✏️</button> <button class="btn-danger btn-sm" onclick="cancelConfirmedSales(\'' + escapeHtml(r.id) + '\')" title="Bekor qilish">🗑️</button>' : '—') + '</td></tr>';
+            return '<tr><td>' + escapeHtml(r.date) + '</td><td><strong>' + escapeHtml(c ? c.name : '') + '</strong></td><td>' + escapeHtml((r.items || []).length) + ' xil</td><td class="num">' + formatMoney(total, base) + '</td><td class="num">' + formatMoney(paid, base) + '</td><td>' + status + '</td><td class="num" style="white-space:nowrap">' + (isAdmin() ? '<button class="btn-outline btn-sm" onclick="editConfirmedSales('+ safeInlineArg(r.id) + ')" title="Tahrirlash">✏️</button> <button class="btn-danger btn-sm" onclick="cancelConfirmedSales('+ safeInlineArg(r.id) + ')" title="Bekor qilish">🗑️</button>' : '—') + '</td></tr>';
         }).join('');
         var editNotice = salesEditingRecordId ? '<div class="backup-box" style="margin-bottom:10px">Sotuv tahrirlanmoqda. <button class="btn-outline btn-sm" onclick="abandonSalesEdit()">Tahrirni bekor qilish</button></div>' : '';
         var selectedHtml = selected ? '<div class="card" style="margin-top:10px;background:#f8fafc"><div class="toolbar"><div><strong>' + escapeHtml(selected.name) + '</strong><div style="font-size:12px;color:var(--muted)">Ombordagi qoldiq: ' + getWarehouseStock(selected, salesWarehouseId) + ' ' + escapeHtml(selected.unit || 'dona') + '</div></div><button class="btn-outline btn-sm" onclick="clearSalesProductSelection()">✕</button></div>' +
             '<div style="display:flex;gap:6px;margin:8px 0"><button class="btn-outline btn-sm" onclick="quickSalesQty(1)">+1</button><button class="btn-outline btn-sm" onclick="quickSalesQty(5)">+5</button><button class="btn-outline btn-sm" onclick="quickSalesQty(10)">+10</button></div><div class="sales-form-stack"><div class="form-group"><label>Miqdori</label><input type="number" min="0.01" step="any" value="' + escapeHtml(salesSelectedQty) + '" oninput="salesSelectedQty=this.value;updateSalesStockWarning()"></div>' +
             '<div class="form-group"><label>O‘lchov birligi</label><select onchange="salesSelectedUnit=this.value">' + salesUnitOptions(salesSelectedUnit) + '</select></div>' +
             '<div class="form-group"><label>Narxi</label><input type="number" min="0" step="any" value="' + escapeHtml(salesSelectedPrice) + '" oninput="salesSelectedPrice=this.value"></div>' +
-            '<div class="form-group"><label>Valyuta</label><select onchange="salesSelectedCurrency=this.value"><option value="USD"' + (salesSelectedCurrency === 'USD' ? ' selected' : '') + '>USD ($)</option><option value="UZS"' + (salesSelectedCurrency === 'UZS' ? ' selected' : '') + '>UZS (so‘m)</option></select></div></div>' +
+            '<div class="form-group"><label>Valyuta</label><select onchange="salesSelectedCurrency=this.value"><option value="USD"' + (salesSelectedCurrency === 'USD' ? ' selected' : '') + '>USD ($)</option></select></div></div>' +
             '<div id="salesStockWarning"></div><button class="btn-primary" style="width:100%;justify-content:center" onclick="addSelectedSalesProduct()">🛒 Savatga qo‘shish</button></div>' : '';
 
         area.innerHTML = '<div class="sales-layout">' +
@@ -2622,11 +2667,11 @@
         var salesRows = sales.map(function (sale) {
             var client = dbData.clients.find(function (c) { return c.id === sale.clientId; });
             var rem = (sale.items || []).reduce(function (sum, item, index) { return sum + Math.max(0, Number(item.qty) - getReturnedSaleQty(sale.id, index)); }, 0);
-            return '<tr><td>' + escapeHtml(sale.date || '') + '</td><td>' + escapeHtml(client ? client.name : '') + '</td><td>' + escapeHtml((sale.items || []).length) + ' xil</td><td class="num">' + escapeHtml(rem) + '</td><td class="num">' + formatMoney(getRecordAmountInCurrency(sale, dbData.settings.baseCurrency), dbData.settings.baseCurrency) + '</td><td>' + (rem > 0 ? '<button class="btn-warning btn-sm" onclick="openSalesReturn(\'' + escapeHtml(sale.id) + '\')">↩️ Qaytarish</button>' : '<span style="color:var(--muted)">To‘liq qaytarilgan</span>') + '</td></tr>';
+            return '<tr><td>' + escapeHtml(sale.date || '') + '</td><td>' + escapeHtml(client ? client.name : '') + '</td><td>' + escapeHtml((sale.items || []).length) + ' xil</td><td class="num">' + escapeHtml(rem) + '</td><td class="num">' + formatMoney(getRecordAmountInCurrency(sale, dbData.settings.baseCurrency), dbData.settings.baseCurrency) + '</td><td>' + (rem > 0 ? '<button class="btn-warning btn-sm" onclick="openSalesReturn('+ safeInlineArg(sale.id) + ')">↩️ Qaytarish</button>' : '<span style="color:var(--muted)">To‘liq qaytarilgan</span>') + '</td></tr>';
         }).join('');
         var returnRows = dbData.records.filter(function (r) { return r.type === 'vozvrat'; }).sort(function (a,b) { return String(b.date).localeCompare(String(a.date)) || (b.createdAt || 0) - (a.createdAt || 0); }).slice(0, 100).map(function (rec) {
             var c = dbData.clients.find(function (x) { return x.id === rec.clientId; });
-            return '<tr><td>' + escapeHtml(rec.date || '') + '</td><td>' + escapeHtml(c ? c.name : '') + '</td><td>' + escapeHtml((rec.items || []).map(function (it) { return it.name + ' × ' + it.qty; }).join(', ')) + '</td><td>' + escapeHtml(rec.note || '—') + '</td><td class="num">' + formatMoney(getRecordAmountInCurrency(rec, dbData.settings.baseCurrency), dbData.settings.baseCurrency) + '</td><td>' + (isAdmin() ? '<button class="btn-danger btn-sm" onclick="confirmDeleteRecord(\'' + escapeHtml(rec.id) + '\')" title="PIN bilan bekor qilish">🗑️</button>' : '—') + '</td></tr>';
+            return '<tr><td>' + escapeHtml(rec.date || '') + '</td><td>' + escapeHtml(c ? c.name : '') + '</td><td>' + escapeHtml((rec.items || []).map(function (it) { return it.name + ' × ' + it.qty; }).join(', ')) + '</td><td>' + escapeHtml(rec.note || '—') + '</td><td class="num">' + formatMoney(getRecordAmountInCurrency(rec, dbData.settings.baseCurrency), dbData.settings.baseCurrency) + '</td><td>' + (isAdmin() ? '<button class="btn-danger btn-sm" onclick="confirmDeleteRecord('+ safeInlineArg(rec.id) + ')" title="PIN bilan bekor qilish">🗑️</button>' : '—') + '</td></tr>';
         }).join('');
         area.innerHTML = '<div class="toolbar"><div><h2 style="margin:0;font-size:19px">↩️ Qaytarish</h2><span style="font-size:12px;color:var(--muted)">Qaytarilgan mahsulot qoldiqqa qo‘shiladi va xaridor hisobida chegiriladi.</span></div></div>' +
             '<div class="card"><h3 style="margin:0 0 10px;font-size:15px">Qaytarish uchun sotuvni tanlang</h3><div class="table-wrap"><table><thead><tr><th>Sana</th><th>Xaridor</th><th>Mahsulotlar</th><th class="num">Qaytarish mumkin</th><th class="num">Sotuv jami</th><th></th></tr></thead><tbody>' + (salesRows || '<tr><td colspan="6" style="text-align:center;color:var(--muted)">Qaytarish mumkin bo‘lgan sotuv yo‘q.</td></tr>') + '</tbody></table></div></div>' +
@@ -2740,7 +2785,7 @@
             return aq - bq || an.localeCompare(bn);
         }).slice(0, 10);
         box.innerHTML = found.length ? found.map(function (p) {
-            return '<button type="button" class="sales-result" onclick="selectSalesProduct(\'' + escapeHtml(p.id) + '\')"><span><strong>' + escapeHtml(p.name) + '</strong><small style="display:block;color:var(--muted)">' + escapeHtml(p.barcode || '') + ' · ' + formatMoney(p.sellPrice || 0, p.sellCurrency || 'USD') + '</small></span><span style="text-align:right;font-size:12px;color:var(--muted)">Qoldiq: ' + getWarehouseStock(p, salesWarehouseId) + ' ' + escapeHtml(p.unit || 'dona') + '</span></button>';
+            return '<button type="button" class="sales-result" onclick="selectSalesProduct('+ safeInlineArg(p.id) + ')"><span><strong>' + escapeHtml(p.name) + '</strong><small style="display:block;color:var(--muted)">' + escapeHtml(p.barcode || '') + ' · ' + formatMoney(p.sellPrice || 0, p.sellCurrency || 'USD') + '</small></span><span style="text-align:right;font-size:12px;color:var(--muted)">Qoldiq: ' + getWarehouseStock(p, salesWarehouseId) + ' ' + escapeHtml(p.unit || 'dona') + '</span></button>';
         }).join('') : '<div style="padding:10px;color:var(--muted);font-size:13px">Mos mahsulot topilmadi. Omborda yo‘q mahsulotni ✏️ tugmasi orqali kiriting.</div>';
     }
 
@@ -2767,7 +2812,7 @@
         var p = dbData.products.find(function (x) { return x.id === salesSelectedProductId; });
         var qty = Number(salesSelectedQty), price = Number(salesSelectedPrice);
         if (!p) return alert('Mahsulotni tanlang!');
-        if (!qty || qty <= 0) return alert('Miqdorni to‘g‘ri kiriting!');
+        if (!Number.isFinite(qty) || qty <= 0) return alert('Miqdorni to‘g‘ri kiriting!');
         if (!Number.isFinite(price) || price < 0) return alert('Narxni to‘g‘ri kiriting!');
         var available = getWarehouseStock(p, salesWarehouseId) - getSalesCartQty(p.id, salesWarehouseId);
         if (qty > available && !confirm('Tanlangan omborda ' + Math.max(0, available) + ' ' + (p.unit || 'dona') + ' bor, siz ' + qty + ' kiritdingiz. Qoldiq yetarli emas. Shunga qaramay davom etilsinmi?')) return;
@@ -2850,7 +2895,7 @@
         var rate = Number(document.getElementById('salesCheckoutRate').value);
         var paidAmount = Number(document.getElementById('salesCheckoutPaid').value);
         var payCurrency = document.getElementById('salesCheckoutCurrency').value;
-        if (!rate || rate <= 0) return alert('USD kursini to‘g‘ri kiriting!');
+        if (!Number.isFinite(rate) || rate <= 0) return alert('USD kursini to‘g‘ri kiriting!');
         if (!Number.isFinite(paidAmount) || paidAmount < 0) return alert('To‘lov summasini 0 yoki undan katta kiriting!');
         var expectedTotalBase = getSalesCartTotal(base, rate);
         var expectedPaidBase = convertAmount(paidAmount, payCurrency, base, rate);
@@ -3063,8 +3108,8 @@
         if (!box) return;
         box.innerHTML = (dbData.settings.warehouses || []).map(function (w) {
             return '<div class="toolbar" style="padding:8px 0;border-bottom:1px solid var(--border)"><strong>🏬 ' + escapeHtml(w.name) + '</strong><span>' +
-                '<button class="btn-outline btn-sm" onclick="renameWarehouse(\'' + escapeHtml(w.id) + '\')">✏️ Tahrirlash</button> ' +
-                (w.id !== 'wh_default' ? '<button class="btn-danger btn-sm" onclick="deleteWarehouse(\'' + escapeHtml(w.id) + '\')">🗑️</button>' : '') + '</span></div>';
+                '<button class="btn-outline btn-sm" onclick="renameWarehouse('+ safeInlineArg(w.id) + ')">✏️ Tahrirlash</button> ' +
+                (w.id !== 'wh_default' ? '<button class="btn-danger btn-sm" onclick="deleteWarehouse('+ safeInlineArg(w.id) + ')">🗑️</button>' : '') + '</span></div>';
         }).join('');
     }
 
@@ -3362,7 +3407,7 @@
         var qty = Number(document.getElementById('transferQty').value), note = document.getElementById('transferNote').value.trim();
         if (!product) return alert('Mahsulotni tanlang!');
         if (!fromId || !toId || fromId === toId) return alert('Turli manba va qabul qiluvchi omborni tanlang!');
-        if (!qty || qty <= 0) return alert('Ko\'chirish miqdorini kiriting!');
+        if (!Number.isFinite(qty) || qty <= 0) return alert('Ko\'chirish miqdorini kiriting!');
         var available = getWarehouseStock(product, fromId);
         if (qty > available) return alert('Manba omborda faqat ' + available + ' ' + (product.unit || 'dona') + ' mavjud.');
         requestWarehouseAction('Omborlararo mahsulot ko\'chirishni tasdiqlash', function () {
@@ -3411,7 +3456,7 @@
         var note = document.getElementById('stockInNote').value.trim();
         var expiryDate = document.getElementById('stockInExpiry').value || '';
 
-        if (!qty || qty <= 0) return alert("Kelgan miqdorni kiriting!");
+        if (!Number.isFinite(qty) || qty <= 0) return alert("Kelgan miqdorni kiriting!");
 
         var stockInWarehouseId = document.getElementById('stockInWarehouseSelect').value || p.warehouseId || 'wh_default';
         var priceBefore = { sellPrice: p.sellPrice, sellCurrency: p.sellCurrency, costPrice: p.costPrice, costCurrency: p.costCurrency };
@@ -3515,8 +3560,6 @@
 
         var baseCurr = dbData.settings.baseCurrency;
         var fin = getSupplierFinancials(sup.id, baseCurr);
-        var altCurr = baseCurr === 'USD' ? 'UZS' : 'USD';
-        var finAlt = getSupplierFinancials(sup.id, altCurr);
 
         var recs = dbData.records
             .filter(function (r) { return r.supplierId === sup.id && (r.type === 'stock_in' || r.type === 'supplier_payment'); })
@@ -3533,14 +3576,13 @@
             '<span>To\'langan pul: <strong style="color:var(--success)">' + formatMoney(fin.totalPaid, baseCurr) + '</strong></span>' +
             '</div>' +
             '<div style="margin-top: 12px; display: flex; gap: 7px; flex-wrap: wrap;">' +
-            '<button class="btn-primary" onclick="openStockInModal(\'' + escapeHtml(sup.id) + '\')">📥 Yuk Kirimi (Prixod)</button>' +
+            '<button class="btn-primary" onclick="openStockInModal('+ safeInlineArg(sup.id) + ')">📥 Yuk Kirimi (Prixod)</button>' +
             '<button class="btn-success" onclick="openSupplierPayModal()">💸 Postavshikka To\'lov</button>' +
-            (isAdmin() ? '<button class="btn-outline btn-sm" onclick="tryEditSupplier(\'' + escapeHtml(sup.id) + '\')">✏️ Profil</button> <button class="btn-outline btn-sm" style="color:var(--danger)" onclick="confirmDeleteSupplier(\'' + escapeHtml(sup.id) + '\')">🗑️</button>' : '') +
+            (isAdmin() ? '<button class="btn-outline btn-sm" onclick="tryEditSupplier('+ safeInlineArg(sup.id) + ')">✏️ Profil</button> <button class="btn-outline btn-sm" style="color:var(--danger)" onclick="confirmDeleteSupplier('+ safeInlineArg(sup.id) + ')">🗑️</button>' : '') +
             '</div></div>' +
             '<div class="debt-box" style="background:#fffbeb; border-color:#fde68a;">' +
             '<span style="color:#92400e;">Bizning qarzimiz:</span>' +
             '<strong style="color:var(--warning)">' + formatMoney(fin.balance, baseCurr) + '</strong>' +
-            '<small>Ekvivalent: ' + formatMoney(finAlt.balance, altCurr) + '</small>' +
             '</div></div>';
 
         if (recs.length === 0) {
@@ -3557,7 +3599,7 @@
                         '<div style="display:flex; align-items:center; gap:8px;">' +
                         '<div style="text-align:right;"><strong style="color:var(--success); display:block;">-' + formatMoney(r.amount, rCurr) + '</strong>' +
                         (rCurr !== baseCurr ? '<small>(' + formatMoney(inBase, baseCurr) + ')</small>' : '') + '</div>' +
-                        (isAdmin() ? '<button class="btn-danger btn-sm" onclick="confirmDeleteRecord(\'' + escapeHtml(r.id) + '\')">🗑️</button>' : '') +
+                        (isAdmin() ? '<button class="btn-danger btn-sm" onclick="confirmDeleteRecord('+ safeInlineArg(r.id) + ')">🗑️</button>' : '') +
                         '</div></div>';
                 } else {
                     var tot = getRecordAmountInCurrency(r, baseCurr);
@@ -3565,7 +3607,7 @@
                         '<div class="nakladnoy-card">' +
                         '<div class="nak-header">' +
                         '<div><span class="nak-date">📥 Yuk kirimi: ' + escapeHtml(r.date) + '</span><span class="nak-note">' + escapeHtml(r.note || '') + '</span></div>' +
-                        '<div class="nak-actions">' + (isAdmin() ? '<button class="btn-danger btn-sm" onclick="confirmDeleteRecord(\'' + escapeHtml(r.id) + '\')">🗑️ O\'chirish</button>' : '') + '</div>' +
+                        '<div class="nak-actions">' + (isAdmin() ? '<button class="btn-danger btn-sm" onclick="confirmDeleteRecord('+ safeInlineArg(r.id) + ')">🗑️ O\'chirish</button>' : '') + '</div>' +
                         '</div>' +
                         '<div style="padding:10px 14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">' +
                         '<span><strong>' + escapeHtml(r.productName) + '</strong> — ' + r.qty + ' ' + escapeHtml(r.unit || 'dona') + ' x ' + formatMoney(r.costPrice || 0, r.costCurrency || 'USD') + '</span>' +
@@ -3658,8 +3700,8 @@
         var rate = Number(document.getElementById('supPayRate').value);
         var note = document.getElementById('supPayNote').value.trim();
 
-        if (!amount || amount <= 0) return alert("Summani kiriting!");
-        if (!rate || rate <= 0) return alert("Kursni kiriting!");
+        if (!Number.isFinite(amount) || amount <= 0) return alert("Summani to'g'ri kiriting!");
+        if (!Number.isFinite(rate) || rate <= 0) return alert("Kursni to'g'ri kiriting!");
 
         var sup = dbData.suppliers.find(function (s) { return s.id === selectedSupplierId; });
         var rec = {
@@ -3692,11 +3734,11 @@
 
     function getOpenCashShift() { return dbData.records.filter(function (r) { return r.type === 'cash_shift' && r.status === 'open' && (r.userId === currentSession.id || r.userName === currentSession.name); }).sort(function (a,b) { return (b.openedAt || 0) - (a.openedAt || 0); })[0] || null; }
     function getCashShiftExpected(shift) {
-        var result = { USD: Number(shift.openingUSD) || 0, UZS: Number(shift.openingUZS) || 0 };
+        var result = { USD: Number(shift.openingUSD) || 0, UZS: 0 };
         dbData.records.forEach(function (r) { if ((r.createdBy || '') !== shift.userName || (r.createdAt || 0) < shift.openedAt) return;
-            var method = r.method || (r.currency === 'USD' ? 'Naqd $' : "Naqd so'm"); if (method !== 'Naqd $' && method !== "Naqd so'm") return;
-            var cur = r.currency === 'USD' ? 'USD' : 'UZS', amount = Number(r.amount) || 0;
-            if (r.type === 'payment') result[cur] += amount; else if (r.type === 'supplier_payment' || r.type === 'expense') result[cur] -= amount;
+            var method = r.method || 'Naqd $'; if (method !== 'Naqd $') return;
+            var amount = convertAmount(r.amount || 0, r.currency || 'USD', 'USD', r.rate);
+            if (r.type === 'payment') result.USD += amount; else if (r.type === 'supplier_payment' || r.type === 'expense') result.USD -= amount;
         }); return result;
     }
     function openCashShiftModal() {
@@ -3704,14 +3746,14 @@
         document.getElementById('cashShiftOpenFields').style.display = shift ? 'none' : '';
         document.getElementById('cashShiftCloseFields').style.display = shift ? '' : 'none';
         document.getElementById('cashShiftAction').textContent = shift ? 'Smenani yopish' : 'Smenani ochish';
-        if (shift) { var expected = getCashShiftExpected(shift); info.innerHTML = 'Smena ochilgan: ' + escapeHtml(new Date(shift.openedAt).toLocaleString()) + '<br>Kutilayotgan naqd: ' + formatMoney(expected.USD,'USD') + ' / ' + formatMoney(expected.UZS,'UZS'); document.getElementById('shiftCloseUsd').value = expected.USD; document.getElementById('shiftCloseUzs').value = expected.UZS; }
+        if (shift) { var expected = getCashShiftExpected(shift); info.innerHTML = 'Smena ochilgan: ' + escapeHtml(new Date(shift.openedAt).toLocaleString()) + '<br>Kutilayotgan naqd: ' + formatMoney(expected.USD,'USD'); document.getElementById('shiftCloseUsd').value = expected.USD; }
         else info.textContent = 'Smena hozircha ochilmagan.';
         openModal('cashShiftModal');
     }
     function saveCashShift() {
         var shift = getOpenCashShift(), ops = [];
-        if (!shift) { var rec = { id: uid('shift'), type: 'cash_shift', status: 'open', userId: currentSession.id, userName: currentSession.name, createdBy: currentSession.name, openedAt: Date.now(), date: todayStr(), openingUSD: Number(document.getElementById('shiftOpenUsd').value) || 0, openingUZS: Number(document.getElementById('shiftOpenUzs').value) || 0 }; dbData.records.push(rec); ops.push({ collection:'records', id:rec.id, op:'set', data:rec }, createAuditOp('Kassa smenasi ochildi', currentSession.name)); }
-        else { var expected = getCashShiftExpected(shift); shift.status = 'closed'; shift.closedAt = Date.now(); shift.expectedUSD = expected.USD; shift.expectedUZS = expected.UZS; shift.countedUSD = Number(document.getElementById('shiftCloseUsd').value) || 0; shift.countedUZS = Number(document.getElementById('shiftCloseUzs').value) || 0; shift.differenceUSD = round2(shift.countedUSD - expected.USD); shift.differenceUZS = round0(shift.countedUZS - expected.UZS); ops.push({ collection:'records', id:shift.id, op:'set', data:shift }, createAuditOp('Kassa smenasi yopildi', currentSession.name + ' · farq ' + formatMoney(shift.differenceUSD,'USD') + ' / ' + formatMoney(shift.differenceUZS,'UZS'))); }
+        if (!shift) { var rec = { id: uid('shift'), type: 'cash_shift', status: 'open', userId: currentSession.id, userName: currentSession.name, createdBy: currentSession.name, openedAt: Date.now(), date: todayStr(), openingUSD: Number(document.getElementById('shiftOpenUsd').value) || 0, openingUZS: 0 }; dbData.records.push(rec); ops.push({ collection:'records', id:rec.id, op:'set', data:rec }, createAuditOp('Kassa smenasi ochildi', currentSession.name)); }
+        else { var expected = getCashShiftExpected(shift); shift.status = 'closed'; shift.closedAt = Date.now(); shift.expectedUSD = expected.USD; shift.expectedUZS = 0; shift.countedUSD = Number(document.getElementById('shiftCloseUsd').value) || 0; shift.countedUZS = 0; shift.differenceUSD = round2(shift.countedUSD - expected.USD); shift.differenceUZS = 0; ops.push({ collection:'records', id:shift.id, op:'set', data:shift }, createAuditOp('Kassa smenasi yopildi', currentSession.name + ' · farq ' + formatMoney(shift.differenceUSD,'USD'))); }
         commitChanges(ops); closeModal('cashShiftModal');
     }
     function renderEmployeeActivityHtml() {
@@ -3813,7 +3855,7 @@
                     '<td>' + escapeHtml(e.method || '-') + '</td>' +
                     '<td>' + escapeHtml(e.note || '-') + '</td>' +
                     '<td class="num" style="color:var(--danger); font-weight:700;">-' + formatMoney(e.amount, e.currency || 'UZS') + '</td>' +
-                    '<td class="num">' + (isAdmin() ? '<button class="btn-danger btn-sm" onclick="confirmDeleteRecord(\'' + escapeHtml(e.id) + '\')">🗑️</button>' : '') + '</td>' +
+                    '<td class="num">' + (isAdmin() ? '<button class="btn-danger btn-sm" onclick="confirmDeleteRecord('+ safeInlineArg(e.id) + ')">🗑️</button>' : '') + '</td>' +
                     '</tr>';
             }).join('');
 
@@ -3885,8 +3927,8 @@
         var rate = Number(document.getElementById('expRate').value);
         var note = document.getElementById('expNote').value.trim();
 
-        if (!amount || amount <= 0) return alert("Xarajat summasini kiriting!");
-        if (!rate || rate <= 0) return alert("Kursni kiriting!");
+        if (!Number.isFinite(amount) || amount <= 0) return alert("Xarajat summasini to'g'ri kiriting!");
+        if (!Number.isFinite(rate) || rate <= 0) return alert("Kursni to'g'ri kiriting!");
 
         var rec = { id: uid('exp'), clientId: '__expense__', type: 'expense', date: date, category: category, amount: amount, currency: currency, method: method, rate: rate, note: note, createdBy: currentSession.name, createdAt: Date.now() };
         dbData.records.push(rec);
@@ -4023,9 +4065,7 @@
 
         var baseCurr = dbData.settings.baseCurrency;
         var activeCurr = viewCurrencyOverride || baseCurr;
-        var altCurr = activeCurr === 'USD' ? 'UZS' : 'USD';
         var finActive = getClientFinancials(client.id, activeCurr);
-        var finAlt = getClientFinancials(client.id, altCurr);
         var finBase = getClientFinancials(client.id, baseCurr);
 
         var limit = Number(client.limit) || 0;
@@ -4061,16 +4101,14 @@
             '<button class="btn-warning" onclick="openNakModal(null, \'vozvrat\')">↩️ Vozvrat</button>' +
             '<button class="btn-success" onclick="openPaymentModal()">💵 To\'lov</button>' +
             (finActive.balance > 0 ? '<button class="btn-outline" onclick="copyDebtReminder(\'' + cid + '\')">📲 Eslatma</button>' : '') +
-            '<button class="btn-outline" onclick="printFullStatement(\'' + cid + '\')">📊 Akt-Sverka / PDF</button>' +
+            '<button class="btn-outline" onclick="openStatementRange(\'' + cid + '\')">📊 Akt-Sverka / PDF</button>' +
             (isAdmin() ? '<button class="btn-outline btn-sm" onclick="tryEditClient(\'' + cid + '\')">✏️ Profil</button> <button class="btn-outline btn-sm" style="color:var(--danger)" onclick="confirmDeleteClient(\'' + cid + '\')">🗑️</button>' : '') +
             '</div></div>' +
             '<div class="debt-box">' +
             '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">' +
             '<span>Joriy qarz qoldig\'i:</span>' +
-            '<button class="btn-outline btn-sm" style="padding:2px 7px; font-size:11px;" onclick="toggleClientCurrency()">🔄 ' + altCurr + ' da ko\'rish</button>' +
             '</div>' +
             '<strong>' + formatMoney(finActive.balance, activeCurr) + '</strong>' +
-            '<small>Ekvivalent: ' + formatMoney(finAlt.balance, altCurr) + '</small>' +
             '</div></div>';
 
         if (records.length === 0) {
@@ -4136,7 +4174,7 @@
     }
 
     function toggleClientCurrency() {
-        viewCurrencyOverride = (viewCurrencyOverride || dbData.settings.baseCurrency) === 'USD' ? 'UZS' : 'USD';
+        viewCurrencyOverride = 'USD';
         renderClientDetail();
     }
 
@@ -4337,7 +4375,7 @@
             '<option value="pachka">pachka</option><option value="karobka">karobka</option><option value="litr">litr</option><option value="komplekt">komplekt</option>' +
             '</select></td>' +
             '<td><input type="number" step="any" min="0" class="item-price" placeholder="0" oninput="calcNakTotal()"></td>' +
-            '<td><select class="item-curr" onchange="calcNakTotal()"><option value="USD">USD ($)</option><option value="UZS">So\'m</option></select></td>' +
+            '<td><select class="item-curr" onchange="calcNakTotal()"><option value="USD">USD ($)</option></select></td>' +
             '<td class="num item-sub">0</td>' +
             '<td><button type="button" class="btn-outline btn-sm" style="color:var(--danger)" onclick="this.closest(\'tr\').remove(); calcNakTotal();">✕</button></td>';
 
@@ -4387,7 +4425,6 @@
     function calcNakTotal() {
         updateRowNumbers();
         var baseCurr = dbData.settings.baseCurrency;
-        var altCurr = baseCurr === 'USD' ? 'UZS' : 'USD';
         var rate = Number(document.getElementById('nakRate').value) || dbData.settings.exchangeRate;
         var totalBase = 0;
 
@@ -4400,9 +4437,8 @@
             totalBase = baseCurr === 'USD' ? round2(totalBase + convSub) : round0(totalBase + convSub);
         });
 
-        var totalAlt = convertAmount(totalBase, baseCurr, altCurr, rate);
         document.getElementById('nakModalTotalMain').textContent = formatMoney(totalBase, baseCurr);
-        document.getElementById('nakModalTotalAlt').textContent = 'Ekvivalent: ' + formatMoney(totalAlt, altCurr);
+        document.getElementById('nakModalTotalAlt').textContent = '';
     }
 
     function saveNakladnoy() {
@@ -4414,7 +4450,7 @@
         var note = document.getElementById('nakNote').value.trim();
         var warehouseId = document.getElementById('nakWarehouseSelect').value || 'wh_default';
 
-        if (!rate || rate <= 0) return alert("Dollar kursini to'g'ri kiriting!");
+        if (!Number.isFinite(rate) || rate <= 0) return alert("Dollar kursini to'g'ri kiriting!");
 
         var items = [];
         var validationError = null;
@@ -4428,8 +4464,8 @@
 
             if (!name && !rawQty && !rawPrice) return;
             if (!name) { validationError = (idx + 1) + "-qator: Mahsulot nomini kiriting!"; return; }
-            if (isNaN(qty) || qty <= 0) { validationError = (idx + 1) + "-qator (" + name + "): Soni 0 dan katta bo'lishi kerak!"; return; }
-            if (isNaN(price) || price < 0) { validationError = (idx + 1) + "-qator (" + name + "): Narxi manfiy bo'lishi mumkin emas!"; return; }
+            if (!Number.isFinite(qty) || qty <= 0) { validationError = (idx + 1) + "-qator (" + name + "): Soni chekli va 0 dan katta bo'lishi kerak!"; return; }
+            if (!Number.isFinite(price) || price < 0) { validationError = (idx + 1) + "-qator (" + name + "): Narxi chekli va manfiy bo'lmasligi kerak!"; return; }
 
             var matchedProd = findProductForItem({ name: name });
             items.push({
@@ -4449,6 +4485,8 @@
         var stockMult = docType === 'vozvrat' ? +1 : -1;
         var baseCurr = dbData.settings.baseCurrency;
         var client = dbData.clients.find(function (c) { return c.id === selectedClientId; });
+        if (!client) return alert('Avval mijozni tanlang.');
+        if (editId && !dbData.records.some(function (r) { return r.id === editId && r.clientId === client.id; })) return alert('Tahrirlanayotgan yozuv topilmadi. Qayta ochib ko‘ring.');
         var auditOp;
 
         if (editId) {
@@ -4542,10 +4580,12 @@
         var rate = Number(document.getElementById('payRate').value);
         var note = document.getElementById('payNote').value.trim();
 
-        if (!amount || amount <= 0) return alert("To'lov summasi 0 dan katta bo'lishi kerak!");
-        if (!rate || rate <= 0) return alert("Dollar kursini to'g'ri kiriting!");
+        if (!Number.isFinite(amount) || amount <= 0) return alert("To'lov summasi chekli va 0 dan katta bo'lishi kerak!");
+        if (!Number.isFinite(rate) || rate <= 0) return alert("Dollar kursini to'g'ri kiriting!");
 
         var client = dbData.clients.find(function (c) { return c.id === selectedClientId; });
+        if (!client) return alert('Mijoz topilmadi. Qayta tanlang.');
+        if (editId && !dbData.records.some(function (r) { return r.id === editId && r.clientId === client.id && r.type === 'payment'; })) return alert('Tahrirlanayotgan to‘lov topilmadi. Qayta ochib ko‘ring.');
         var recordObj, auditOp;
         if (editId) {
             var idx = dbData.records.findIndex(function (r) { return r.id === editId; });
@@ -4584,7 +4624,7 @@
 
     function saveGeneralSettings() {
         var oldCurr = dbData.settings.baseCurrency;
-        var newCurr = document.getElementById('setBaseCurrency').value;
+        var newCurr = 'USD';
         var newRate = Number(document.getElementById('setExchangeRate').value);
         if (!newRate || newRate <= 0) return alert("Kursni to'g'ri kiriting!");
 
@@ -4613,7 +4653,7 @@
 
     function saveClientLimit() {
         var limitVal = Number(document.getElementById('limitAmountInput').value);
-        if (isNaN(limitVal) || limitVal < 0) return alert("Limit manfiy bo'lishi mumkin emas!");
+        if (!Number.isFinite(limitVal) || limitVal < 0) return alert("Limitni to'g'ri kiriting!");
         var cid = document.getElementById('limitClientSelect').value;
         var client = dbData.clients.find(function (c) { return c.id === cid; });
         if (!client) return;
@@ -4635,7 +4675,9 @@
     }
 
     function exportBackupJson(prefix) {
-        var blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), version: 'v6-erp-3', data: dbData }, null, 2)], { type: 'application/json' });
+        var backupData = JSON.parse(JSON.stringify(dbData));
+        if (backupData.settings) backupData.settings.tgBotToken = '';
+        var blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), version: 'v6-erp-3', data: backupData }, null, 2)], { type: 'application/json' });
         var url = URL.createObjectURL(blob);
         var a = document.createElement('a'); a.href = url; a.download = (prefix || 'orikzor-erp-backup') + '-' + todayStr() + '.json'; a.click();
         URL.revokeObjectURL(url);
@@ -4647,7 +4689,11 @@
         dbData.clients.forEach(function (c) {
             var fin = getClientFinancials(c.id, baseCurr);
             csv += [c.name, c.phone || '', c.address || '', fin.totalSales, fin.totalReturns, fin.totalPaid, fin.balance, c.limit || 0]
-                .map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(',') + '\n';
+                .map(function (v, index) {
+                    var text = String(v);
+                    if (index < 3 && /^[\s]*[=+@\-\t\r]/.test(text)) text = "'" + text;
+                    return '"' + text.replace(/"/g, '""') + '"';
+                }).join(',') + '\n';
         });
         var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
         var url = URL.createObjectURL(blob);
@@ -4825,17 +4871,58 @@
         executeCleanPrint(html, false);
     }
 
-    function printFullStatement(clientId) {
+    function openStatementRange(clientId) {
+        window.statementClientId = clientId;
+        var end = todayStr();
+        var start = monthStartStr();
+        var clientRecords = dbData.records.filter(function (r) { return r.clientId === clientId && (r.type === 'nakladnoy' || r.type === 'vozvrat' || r.type === 'payment'); });
+        if (clientRecords.length) start = clientRecords.reduce(function (min, r) { return String(r.date || end) < min ? String(r.date || end) : min; }, end);
+        document.getElementById('statementStartDate').value = start;
+        document.getElementById('statementEndDate').value = end;
+        openModal('statementRangeModal');
+    }
+
+    function setStatementPreset(preset) {
+        var end = todayStr(), start = end;
+        if (preset === 'week') start = addDaysStr(end, -6);
+        else if (preset === 'month') { var d = new Date(); d.setDate(d.getDate() - 29); start = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+        else if (preset === 'all') {
+            var all = dbData.records.filter(function (r) { return r.clientId === window.statementClientId && (r.type === 'nakladnoy' || r.type === 'vozvrat' || r.type === 'payment'); });
+            start = all.length ? all.reduce(function (min, r) { return String(r.date || end) < min ? String(r.date || end) : min; }, end) : end;
+        }
+        document.getElementById('statementStartDate').value = start;
+        document.getElementById('statementEndDate').value = end;
+    }
+
+    function printSelectedStatementRange() {
+        var start = document.getElementById('statementStartDate').value;
+        var end = document.getElementById('statementEndDate').value;
+        if (!start || !end || start > end) return alert('Sana oralig‘ini to‘g‘ri tanlang.');
+        closeModal('statementRangeModal');
+        printFullStatement(window.statementClientId, start, end);
+    }
+
+    function printFullStatement(clientId, startDate, endDate) {
         var client = dbData.clients.find(function (c) { return c.id === clientId; });
         if (!client) return;
-        var activeCurr = viewCurrencyOverride || dbData.settings.baseCurrency;
-        var fin = getClientFinancials(client.id, activeCurr);
+        var activeCurr = 'USD';
+        startDate = startDate || '0000-01-01'; endDate = endDate || todayStr();
 
-        var records = dbData.records
+        var allRecords = dbData.records
             .filter(function (r) { return r.clientId === client.id && (r.type === 'nakladnoy' || r.type === 'vozvrat' || r.type === 'payment'); })
             .sort(function (a, b) { return String(a.date).localeCompare(String(b.date)) || (a.createdAt || 0) - (b.createdAt || 0); });
+        var records = allRecords.filter(function (r) { return String(r.date || '') >= startDate && String(r.date || '') <= endDate; });
+        var openingBalance = 0;
+        allRecords.filter(function (r) { return String(r.date || '') < startDate; }).forEach(function (r) {
+            var v = getRecordAmountInCurrency(r, activeCurr);
+            openingBalance = r.type === 'nakladnoy' ? round2(openingBalance + v) : round2(openingBalance - v);
+        });
+        var periodSales = 0, periodReturns = 0, periodPaid = 0;
+        records.forEach(function (r) { var v = getRecordAmountInCurrency(r, activeCurr); if (r.type === 'nakladnoy') periodSales = round2(periodSales + v); else if (r.type === 'vozvrat') periodReturns = round2(periodReturns + v); else periodPaid = round2(periodPaid + v); });
+        var closingBalance = round2(openingBalance + periodSales - periodReturns - periodPaid);
 
-        var runningBalance = 0, rowIdx = 1, rowsHtml = '', lastDate = '';
+        var runningBalance = openingBalance, rowIdx = 1, rowsHtml = '', lastDate = '';
+        rowsHtml += '<tr style="background:#f1f5f9"><td colspan="5"><strong>Davr boshidagi qoldiq</strong> (' + escapeHtml(startDate) + ' dan oldin)</td><td style="text-align:right;font-weight:700">' + formatMoney(openingBalance, activeCurr) + '</td></tr>';
 
         records.forEach(function (rec) {
             var recRate = Number(rec.rate) || dbData.settings.exchangeRate;
@@ -4883,7 +4970,7 @@
             '<div style="border-bottom: 2px solid #0f172a; padding-bottom: 8px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: flex-end;">' +
             '<div><h2 style="margin: 0 0 4px 0; font-size: 18px; color: #0f172a;">O\'rikzor bozori 2-Blok 266-Magazin</h2>' +
             '<span style="font-size: 12px; color: #475569;">Mijozning Akt-Sverkasi (Hisobot)</span></div>' +
-            '<div style="text-align: right; font-size: 12px;"><div><strong>Sana:</strong> ' + todayStr() + '</div><div><strong>Valyuta:</strong> ' + activeCurr + '</div></div></div>' +
+            '<div style="text-align: right; font-size: 12px;"><div><strong>Davr:</strong> ' + escapeHtml(startDate) + ' — ' + escapeHtml(endDate) + '</div><div><strong>Valyuta:</strong> ' + activeCurr + '</div></div></div>' +
             '<div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 14px; margin-bottom: 14px; font-size: 13px;">' +
             '<strong>Mijoz:</strong> <span style="font-size: 14px; font-weight: 700;">' + escapeHtml(client.name) + '</span>' +
             (client.phone ? ' &nbsp;|&nbsp; 📞 ' + escapeHtml(client.phone) : '') +
@@ -4894,10 +4981,10 @@
             '<th style="text-align: right; width: 105px;">To\'lov / Vozvrat</th><th style="text-align: right; width: 105px;">Qoldiq qarz</th>' +
             '</tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
             '<div style="margin-top: 15px; border: 1px solid #334155; background: #f8fafc; padding: 12px; border-radius: 6px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 13px;">' +
-            '<span>Jami yuk: <strong>' + formatMoney(fin.totalSales, activeCurr) + '</strong></span>' +
-            (fin.totalReturns > 0 ? '<span>Vozvrat: <strong style="color:#b45309;">-' + formatMoney(fin.totalReturns, activeCurr) + '</strong></span>' : '') +
-            '<span>Jami to\'lov: <strong style="color: #166534;">' + formatMoney(fin.totalPaid, activeCurr) + '</strong></span>' +
-            '<span>Joriy qarz: <strong style="color: #dc2626;">' + formatMoney(fin.balance, activeCurr) + '</strong></span></div>' +
+            '<span>Davrdagi yuk: <strong>' + formatMoney(periodSales, activeCurr) + '</strong></span>' +
+            (periodReturns > 0 ? '<span>Davrdagi vozvrat: <strong style="color:#b45309;">-' + formatMoney(periodReturns, activeCurr) + '</strong></span>' : '') +
+            '<span>Davrdagi to\'lov: <strong style="color: #166534;">' + formatMoney(periodPaid, activeCurr) + '</strong></span>' +
+            '<span>Davr oxiridagi qarz: <strong style="color: #dc2626;">' + formatMoney(closingBalance, activeCurr) + '</strong></span></div>' +
             '<div style="display: flex; justify-content: space-between; margin-top: 35px; font-size: 13px; font-weight: 600;">' +
             '<span>Do\'kon egasi: _____________________</span><span>Mijoz imzosi: _____________________</span></div></div>';
         executeCleanPrint(html, false);
