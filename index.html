@@ -1147,8 +1147,8 @@
                 <div class="backup-box">
                     <h4>🔐 Kirish Ekrani va Sotuvchilar</h4>
                     <label class="check-row">
-                        <input type="checkbox" id="setRequireLogin" checked disabled>
-                        <span>Ilova ochilganda foydalanuvchi va PIN-kod so‘raladi</span>
+                        <input type="checkbox" id="setRequireLogin" onchange="toggleRequireLogin()">
+                        <span>Ilova ochilganda foydalanuvchi va PIN-kod so‘ralsin</span>
                     </label>
                     <p style="margin-bottom:0;">Sotuvchi mijoz va sotuv bilan ishlaydi. Omborchi ombor, kirim, ko‘chirish va inventarizatsiya bilan ishlaydi. Admin barcha bo‘limlarga ruxsat beradi.</p>
                 </div>
@@ -1365,7 +1365,7 @@
             baseCurrency: 'USD',
             exchangeRate: 12800,
             securityPinHash: DEFAULT_PIN_HASH,
-            requireLogin: true,
+            requireLogin: false,
             sellers: [],
             tgBotToken: '',
             tgChatId: '',
@@ -1385,7 +1385,7 @@
     var viewCurrencyOverride = null;
     var currentView = 'viewClients';
     var ownerUnlocked = false;
-    var currentSession = { role: 'seller', name: 'Kirilmagan', id: '', loggedIn: false };
+    var currentSession = { role: 'admin', name: "Do'kon egasi", id: 'admin', loggedIn: true };
     var dashRange = { from: todayStr(), to: todayStr(), preset: 'today' };
     var salesCart = [];
     var salesBuyerName = '';
@@ -1483,9 +1483,13 @@
         loadPendingOps();
         updateHeaderInfo();
         updateProductSuggestions();
-        currentSession = { role: 'seller', name: 'Kirilmagan', id: '', loggedIn: false };
-        updateRoleUI();
-        openLoginModal(true);
+        if (dbData.settings.requireLogin) {
+            currentSession = { role: 'seller', name: 'Kirilmagan', id: '', loggedIn: false };
+            updateRoleUI();
+            openLoginModal(true);
+        } else {
+            updateRoleUI();
+        }
         renderAllViews();
         initFirebase();
     };
@@ -1827,7 +1831,7 @@
             baseCurrency: 'USD',
             exchangeRate: Number(s.exchangeRate) > 0 ? Number(s.exchangeRate) : 12800,
             securityPinHash: s.securityPinHash || '',
-            requireLogin: true,
+            requireLogin: Boolean(s.requireLogin),
             sellers: Array.isArray(s.sellers) ? s.sellers : [],
             tgBotToken: s.tgBotToken || '',
             tgChatId: s.tgChatId || '',
@@ -2201,8 +2205,8 @@
     }
 
     function toggleRequireLogin() {
-        dbData.settings.requireLogin = true;
-        document.getElementById('setRequireLogin').checked = true;
+        dbData.settings.requireLogin = document.getElementById('setRequireLogin').checked;
+        commitChanges([{ collection: 'settings', id: 'settings', op: 'set', data: dbData.settings }]);
     }
 
     function addSeller() {
